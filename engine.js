@@ -687,6 +687,16 @@
           row.appendChild(a);
         });
         bannerEl.appendChild(row);
+        // Optional link to a daily-games tracker (configured by the game, e.g. Dilly Daily).
+        if (cfg.logLink) {
+          const lk = el('a', 'log-link');
+          lk.href = cfg.logLink.href(text); lk.target = '_blank'; lk.rel = 'noopener';
+          lk.title = cfg.logLink.label;
+          const im = el('img');
+          im.src = cfg.logLink.img; im.alt = cfg.logLink.label; im.width = 175; im.height = 54;
+          lk.appendChild(im);
+          bannerEl.appendChild(lk);
+        }
       }
       // Donation links after the game (never before playing).
       const support = global.SITE && global.SITE.supportLinks ? global.SITE.supportLinks() : [];

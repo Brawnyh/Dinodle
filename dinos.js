@@ -81,6 +81,8 @@ Promise.all([
       maxAttempts: 12,
       // Streamer mode (?streamer=1) opens on a random dinosaur: no spoiler of today's answer on stream.
       startPractice: new URLSearchParams(location.search).get('streamer') === '1',
+      // Daily-game tracker link after a finished daily (plain link, self-hosted badge, no third-party script).
+      logLink: { href: text => 'https://dillydaily.app/?ref=badge&g=dinodle&text=' + encodeURIComponent(text.slice(0, 3000)), img: 'img/dilly-daily.svg', label: tr('log_link') },
       // Tokens to buy clues: earlier in Easy mode.
       tokens: { at: EASY ? [2, 4, 6] : [3, 6, 9] },
       scoring: { base: 1000, attemptPenalty: 100, attemptInterval: 3, tokenPenalty: 150 },
